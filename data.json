@@ -1,8 +1,8 @@
 {
-  "users": {},
+  "users": [],
   "participants": [],
   "teams": [],
-  "scores": [],
   "goal_log": [],
-  "history": []
+  "history": [],
+  "players_per_team": 5
 }
