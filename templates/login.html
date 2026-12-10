@@ -3,13 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07130f">
     <title>Login - Pelada Entre Amigos</title>
+
+    <!-- Configuração PWA (iOS e Android) -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pelada">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register("{{ url_for('static', filename='sw.js') }}");
+        });
+      }
+    </script>
 </head>
 <body class="auth-body">
     <div class="auth-container">
-        <h2>⚽ Pelada Entre Amigos</h2>
-        <p>Entre para gerenciar a pelada</p>
+        <div class="auth-header">
+            <div class="auth-badge">⚽</div>
+            <h2>Pelada Entre Amigos</h2>
+            <p>Entre para gerenciar a pelada</p>
+        </div>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}
@@ -22,16 +42,16 @@
         <form method="POST" action="{{ url_for('login') }}">
             <div class="form-group">
                 <label for="username">Usuário</label>
-                <input type="text" id="username" name="username" required>
+                <input type="text" id="username" name="username" placeholder="Seu usuário" required>
             </div>
             <div class="form-group">
                 <label for="password">Senha</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" placeholder="Sua senha" required>
             </div>
             <button type="submit" class="btn-primary">Entrar</button>
         </form>
         
-        <p class="auth-link">Não tem conta? <a href="{{ url_for('registro') }}">Cadastre-se</a></p>
+        <p class="auth-footer">Não tem conta? <a href="{{ url_for('registro') }}">Cadastre-se</a></p>
     </div>
 </body>
 </html>
