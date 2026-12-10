@@ -1,0 +1,23 @@
+{
+  "participants": [],
+  "teams": [],
+  "score": {
+    "a": 0,
+    "b": 0
+  },
+  "goal_log": [],
+  "history": [],
+  "users": [
+    {
+      "id": 1,
+      "username": "br",
+      "password_hash": "scrypt:32768:8:1$CzcoPI0MhpqSzccz$a365325b9014ef5edcb06b1772e9eb83a8f9f8d900e958dd0c161a3e8ec3f1c918f0abb757a0c79015cdf0759105e542855c5f427804217d155032d5932af29f"
+    },
+    {
+      "id": 2,
+      "username": "br01",
+      "password_hash": "scrypt:32768:8:1$xoTBB92ATF7qUKP6$7b2b64074b4736c7ff2078b52f3bb2eeb05ee484d09d94ee888e36fcd87673bb73b68f4865a9239e58a234cebb2c36390ed8604420723a6913f2146a42922d2a"
+    }
+  ],
+  "players_per_team": 5
+}

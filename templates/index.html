@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07130f">
+  <title>Pelada entre Amigos</title>
+
+  <!-- Configuração PWA (iOS e Android) -->
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pelada">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">⚽</span>
+      <span>PELADA<span class="brand-light"> ENTRE AMIGOS</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="live-pill"><i></i> CENTRAL DA PELADA</span>
+      <span class="user-badge">👤 {{ username }}</span>
+      <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SEU FUTEBOL, SUA RESENHA</p>
+        <h1>É dia de <span>pelada.</span></h1>
+        <p class="hero-copy">Adicione a galera, defina o tamanho dos times e bora jogar.</p>
+      </div>
+      <div class="hero-ball">⚽</div>
+    </section>
+
+    <section class="layout">
+      <div class="left-column">
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LISTA DE PRESENÇA</p>
+              <h2>Quem vai jogar?</h2>
+            </div>
+            <span class="count" id="participantCount">0 jogadores</span>
+          </div>
+          <form id="addForm" class="add-form">
+            <input id="playerName" type="text" maxlength="35" placeholder="Digite o nome do amigo..." autocomplete="off">
+            <button class="btn btn-primary" type="submit">Adicionar <span>＋</span></button>
+          </form>
+          <div class="participant-list" id="participantList">
+            <div class="empty-state">Ainda não tem ninguém na lista.<br>Adicione os participantes para começar!</div>
+          </div>
+          <div class="team-config">
+            <label for="playersPerTeam">Quantidade de jogadores por time</label>
+            <select id="playersPerTeam">
+              <option value="2">2 jogadores</option>
+              <option value="3">3 jogadores</option>
+              <option value="4">4 jogadores</option>
+              <option value="5" selected>5 jogadores</option>
+              <option value="6">6 jogadores</option>
+              <option value="7">7 jogadores</option>
+              <option value="8">8 jogadores</option>
+              <option value="9">9 jogadores</option>
+              <option value="10">10 jogadores</option>
+              <option value="11">11 jogadores</option>
+            </select>
+            <p class="small-note">A quantidade de times será calculada automaticamente conforme o total de participantes.</p>
+          </div>
+          <div class="panel-footer">
+            <span id="presenceHint">Mínimo de 2 participantes para sortear.</span>
+            <button class="btn btn-primary" id="drawBtn" disabled>⚡ Sortear times</button>
+          </div>
+        </article>
+
+        <article class="panel timer-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TEMPO DE JOGO</p>
+              <h2>Cronômetro</h2>
+            </div>
+            <span class="status-chip" id="timerStatus">PRONTO</span>
+          </div>
+          <div class="timer-display" id="timerDisplay">07:00</div>
+          <div class="timer-settings">
+            <label for="duration">Duração da partida</label>
+            <select id="duration">
+              <option value="5">5 minutos</option>
+              <option value="7" selected>7 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="15">15 minutos</option>
+              <option value="20">20 minutos</option>
+              <option value="25">25 minutos</option>
+              <option value="30">30 minutos</option>
+              <option value="45">45 minutos</option>
+              <option value="60">60 minutos</option>
+            </select>
+          </div>
+          <div class="timer-actions">
+            <button class="btn btn-primary" id="startTimer">▶ Iniciar</button>
+            <button class="btn btn-outline" id="pauseTimer">Ⅱ Pausar</button>
+            <button class="btn btn-ghost" id="resetTimer">↺ Zerar</button>
+          </div>
+          <p class="small-note">O cronômetro começa em 7 minutos. Você pode alterar a duração antes de iniciar.</p>
+        </article>
+      </div>
+
+      <div class="right-column">
+        <article class="score-panel">
+          <div class="score-top">
+            <span class="eyebrow">PLACAR AO VIVO</span>
+            <span class="match-dot"><i></i> PARTIDA</span>
+          </div>
+          <div id="scoreboard" class="scoreboard dynamic-scoreboard">
+            <p class="empty-line">Sorteie os times para exibir o placar.</p>
+          </div>
+          <div class="score-bottom">
+            <button class="text-button" id="undoGoal">↶ Desfazer último gol</button>
+            <button class="text-button" id="resetScore">Zerar placar</button>
+          </div>
+        </article>
+
+        <article class="panel teams-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DIVISÃO ALEATÓRIA</p>
+              <h2>Times da partida</h2>
+            </div>
+            <button class="icon-button" id="redrawBtn" title="Sortear novamente" disabled>⟳</button>
+          </div>
+          <div id="teamsGrid" class="teams-grid">
+            <p class="team-empty">Aguardando sorteio...</p>
+          </div>
+          <p class="small-note">Use as setas ao lado dos nomes para trocar jogadores entre quaisquer times.</p>
+          <button class="btn btn-finish" id="finishMatch" disabled>Finalizar partida e salvar resultado</button>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ACONTECEU NO JOGO</p>
+              <h2>Gols da partida</h2>
+            </div>
+          </div>
+          <div id="goalLog" class="goal-log">
+            <p class="empty-line">Nenhum gol registrado ainda.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MEMÓRIA DA RESENHA</p>
+              <h2>Últimos resultados</h2>
+            </div>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="empty-line">As partidas finalizadas aparecerão aqui.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>Feito para reunir os amigos e deixar a resenha ainda melhor. <span>⚽</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
