@@ -2,7 +2,7 @@
   "name": "Pelada Entre Amigos",
   "short_name": "Pelada",
   "description": "Gestao de pelada, sorteio de times, placar e cronometro ao vivo.",
-  "start_url": "/",
+  "start_url": "/login",
   "display": "standalone",
   "background_color": "#07130f",
   "theme_color": "#07130f",
